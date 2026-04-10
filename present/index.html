@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOS · Brand Operating System</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F7F5F0;
+  --text: #141414;
+  --accent: #E85D04;
+  --muted: #8B8680;
+  --line: rgba(20, 20, 20, 0.1);
+  --line-strong: rgba(20, 20, 20, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (min-width: 1200px) { html { font-size: 18px; } }
+@media (min-width: 1600px) { html { font-size: 20px; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.slide {
+  min-height: 100vh;
+  padding: 10vh 8vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.slide-number {
+  position: absolute;
+  top: 4vh;
+  right: 6vw;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+.slide-label {
+  position: absolute;
+  top: 4vh;
+  left: 6vw;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+p.lead {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--muted);
+  font-weight: 400;
+  max-width: 60rem;
+  line-height: 1.4;
+}
+
+p.body {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--text);
+  max-width: 45rem;
+  margin-bottom: 1rem;
+}
+
+.tagline {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  color: var(--muted);
+  margin-top: 2rem;
+  max-width: 40rem;
+}
+
+.signature {
+  position: absolute;
+  bottom: 6vh;
+  left: 8vw;
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.signature strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Accent for key words */
+.accent { color: var(--accent); font-weight: 700; }
+.strike { text-decoration: line-through; color: var(--muted); }
+
+/* Problem list (Slide 2) */
+.job-list {
+  list-style: none;
+  margin: 3rem 0;
+}
+.job-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+.job-list .num {
+  font-size: 0.8em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 2rem;
+}
+.job-list .job {
+  font-weight: 600;
+  min-width: 8rem;
+}
+.job-list .desc {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Comparison grid (Slide 3) */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem 3rem;
+  margin: 3rem 0;
+  max-width: 50rem;
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+}
+.compare .label {
+  font-weight: 600;
+}
+.compare .result {
+  color: var(--muted);
+  text-align: right;
+}
+
+.conclusion {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 700;
+  margin-top: 3rem;
+}
+.conclusion .strike {
+  color: var(--muted);
+}
+
+/* Funnel (Slide 4) */
+.funnel {
+  margin: 3rem 0 2rem;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+}
+.funnel-stages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+.funnel-stages .stage {
+  padding: 0.75rem 1.5rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 999px;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+}
+.funnel-stages .arrow {
+  color: var(--muted);
+  font-size: 1.2em;
+}
+.funnel-journey {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.95em;
+  line-height: 1.8;
+}
+
+/* Phase grid (Slide 6, 7) */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 3rem 0;
+}
+@media (max-width: 900px) {
+  .phases { grid-template-columns: 1fr; }
+}
+.phase {
+  padding: 2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.phase-num {
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.phase-name {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.phase-focus {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.phase.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.phase.active .phase-num { color: var(--accent); }
+.phase.active .phase-focus { color: rgba(247, 245, 240, 0.7); }
+
+/* Module grid (Slide 7) */
+.modules {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 3rem 0;
+  max-width: 60rem;
+}
+@media (max-width: 700px) {
+  .modules { grid-template-columns: 1fr; }
+}
+.module {
+  padding: 1.75rem 2rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(232, 93, 4, 0.04);
+}
+.module-code {
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.module-name {
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.module-zh {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Tool list (Slide 8) */
+.tools {
+  margin: 3rem 0;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  max-width: 40rem;
+}
+.tools-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.tools-row:last-child { border-bottom: none; }
+.tools-name { font-weight: 600; }
+.tools-price { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tools-price.paid { color: var(--accent); font-weight: 700; }
+.tools-highlight {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--text);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Timeline (Slide 9) */
+.timeline {
+  margin: 3rem 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+}
+.timeline-row {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.timeline-month {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 500;
+}
+.timeline-action { font-weight: 500; }
+.timeline-marker {
+  color: var(--accent);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Self-diagnosis (Slide 10) */
+.diagnosis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin: 3rem 0;
+}
+@media (max-width: 900px) {
+  .diagnosis { grid-template-columns: 1fr; }
+}
+.diag-group {
+  padding: 1.5rem;
+  border: 1px solid var(--line-strong);
+}
+.diag-phase {
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.diag-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.diag-item:last-of-type { border-bottom: none; }
+.checkbox {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--muted);
+  flex-shrink: 0;
+}
+.diag-conclusion {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-strong);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* What I am (Slide 11) */
+.identity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin: 3rem 0;
+  max-width: 70rem;
+}
+@media (max-width: 900px) {
+  .identity { grid-template-columns: 1fr; }
+}
+.identity-col-title {
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.identity-list {
+  list-style: none;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+}
+.identity-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.identity-col.am .identity-list li {
+  color: var(--text);
+  font-weight: 600;
+}
+.identity-col.am .identity-list li.highlight {
+  color: var(--accent);
+  font-size: 1.2em;
+  font-weight: 700;
+  border-bottom: none;
+  padding-top: 1rem;
+}
+
+/* Next step (Slide 12) */
+.steps {
+  margin: 3rem 0;
+  counter-reset: step;
+  max-width: 50rem;
+}
+.step {
+  counter-increment: step;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 2rem;
+  align-items: baseline;
+}
+.step::before {
+  content: counter(step);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 3rem;
+}
+.step-content {
+  flex: 1;
+}
+.step-title {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.step-desc {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.soft-pressure {
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+/* Navigation */
+.nav-dots {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 100;
+}
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+.nav-dot:hover { background: var(--muted); }
+.nav-dot.active {
+  background: var(--accent);
+  transform: scale(1.5);
+}
+
+@media (max-width: 768px) {
+  .nav-dots { display: none; }
+  .slide { padding: 8vh 6vw; }
+}
+
+/* Hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation dots -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- Slide 1: Title -->
+<section class="slide" id="slide-1">
+  <span class="slide-label">01 · Opening</span>
+  <span class="slide-number">01 / 13</span>
+  <h1>Brand Operating <br>System</h1>
+  <p class="lead">讓你不用變成 marketer，<br>也能有 marketer 的產出。</p>
+  <div class="signature">
+    <strong>Bowie Saw</strong><br>
+    18 年品牌 × AI 系統建構者
+  </div>
+  <div class="scroll-hint">↓ 往下滑 · 或按方向鍵</div>
+</section>
+
+<!-- Slide 2: The Problem -->
+<section class="slide" id="slide-2">
+  <span class="slide-label">02 · The Problem</span>
+  <span class="slide-number">02 / 13</span>
+  <h2>你正在做<br>三份工</h2>
+  <ul class="job-list">
+    <li>
+      <span class="num">01</span>
+      <span class="job">銷售</span>
+      <span class="desc">你的本業</span>
+    </li>
+    <li>
+      <span class="num">02</span>
+      <span class="job">內容</span>
+      <span class="desc">為了品牌</span>
+    </li>
+    <li>
+      <span class="num">03</span>
+      <span class="job">客戶管理</span>
+      <span class="desc">為了不漏單</span>
+    </li>
+  </ul>
+  <p class="tagline">一個人，做不完。</p>
+</section>
+
+<!-- Slide 3: What doesn't work -->
+<section class="slide" id="slide-3">
+  <span class="slide-label">03 · Why It's Failing</span>
+  <span class="slide-number">03 / 13</span>
+  <h2>大部分 agent<br>的做法</h2>
+  <div class="compare">
+    <div class="label">拍片外包</div>
+    <div class="result">貴 · 只解決一個環節</div>
+    <div class="label">自己硬做</div>
+    <div class="result">累 · 斷斷續續</div>
+    <div class="label">學 AI 工具</div>
+    <div class="result">學了不知道怎麼用</div>
+    <div class="label">買一堆訂閱</div>
+    <div class="result">工具沒串起來</div>
+  </div>
+  <p class="conclusion">缺的不是<span class="strike">工具</span><br>是 <span class="accent">系統</span></p>
+</section>
+
+<!-- Slide 4: The Funnel -->
+<section class="slide" id="slide-4">
+  <span class="slide-label">04 · The BOS Funnel</span>
+  <span class="slide-number">04 / 13</span>
+  <h2>從陌生人到成交<br>中間有五個關卡</h2>
+  <div class="funnel">
+    <div class="funnel-stages">
+      <span class="stage">ATTRACT</span>
+      <span class="arrow">→</span>
+      <span class="stage">CAPTURE</span>
+      <span class="arrow">→</span>
+      <span class="stage">NURTURE</span>
+      <span class="arrow">→</span>
+      <span class="stage">CONVERT</span>
+      <span class="arrow">→</span>
+      <span class="stage">RETAIN</span>
+    </div>
+    <div class="funnel-journey">
+      陌生人 &nbsp;→&nbsp; 看過你 &nbsp;→&nbsp; 信任你 &nbsp;→&nbsp; 跟你談 &nbsp;→&nbsp; 幫你轉介
+    </div>
+  </div>
+  <p class="tagline">大部分 agent 只做了第一個。<br>後面四個全部靠運氣。</p>
+</section>
+
+<!-- Slide 5: Key Insight -->
+<section class="slide" id="slide-5">
+  <span class="slide-label">05 · What I Do</span>
+  <span class="slide-number">05 / 13</span>
+  <h1>我做的事<br><span class="accent">把這五個關卡<br>全部接起來</span></h1>
+  <p class="tagline">不是賣一個服務。<br>是幫你建一套會自己跑的系統。</p>
+</section>
+
+<!-- Slide 6: Three Phases -->
+<section class="slide" id="slide-6">
+  <span class="slide-label">06 · The Three Phases</span>
+  <span class="slide-number">06 / 13</span>
+  <h2>三個階段<br>一次做一個</h2>
+  <div class="phases">
+    <div class="phase active">
+      <div class="phase-num">PHASE 1</div>
+      <div class="phase-name">有內容<br>有案源</div>
+      <div class="phase-focus">解決日常最痛的事：沒內容、沒 leads、proposal 慢</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">PHASE 2</div>
+      <div class="phase-name">管得住<br>跟得上</div>
+      <div class="phase-focus">解決成功帶來的新痛：跟不上、漏單、忘記回</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">PHASE 3</div>
+      <div class="phase-name">自動跑<br>穩成交</div>
+      <div class="phase-focus">解決規模的限制：手動不夠快、想 scale</div>
+    </div>
+  </div>
+  <p class="tagline">每一階段，產生下一階段的需求。</p>
+</section>
+
+<!-- Slide 7: Phase 1 Focus -->
+<section class="slide" id="slide-7">
+  <span class="slide-label">07 · Phase 1 Focus</span>
+  <span class="slide-number">07 / 13</span>
+  <h2>Phase 1 ·<br>四個模塊</h2>
+  <div class="modules">
+    <div class="module">
+      <div class="module-code">M1</div>
+      <div class="module-name">Brand Foundation</div>
+      <div class="module-zh">品牌地基 · 你是誰、說給誰聽</div>
+    </div>
+    <div class="module">
+      <div class="module-code">M2</div>
+      <div class="module-name">Content Engine</div>
+      <div class="module-zh">內容引擎 · AI 生成 workflow</div>
+    </div>
+    <div class="module">
+      <div class="module-code">M3</div>
+      <div class="module-name">Lead Magnet</div>
+      <div class="module-zh">名單磁鐵 · 把流量變聯絡人</div>
+    </div>
+    <div class="module">
+      <div class="module-code">M4</div>
+      <div class="module-name">Proposal Toolkit</div>
+      <div class="module-zh">提案工具包 · 10 分鐘做好 proposal</div>
+    </div>
+  </div>
+  <p class="tagline"><strong>4-6 週</strong> · 你會感受到進度</p>
+</section>
+
+<!-- Slide 8: Tool Stack -->
+<section class="slide" id="slide-8">
+  <span class="slide-label">08 · Your Stack</span>
+  <span class="slide-number">08 / 13</span>
+  <h2>你只需要<br>這些</h2>
+  <div class="tools">
+    <div class="tools-row">
+      <span class="tools-name">Claude AI</span>
+      <span class="tools-price paid">USD 20 / 月</span>
+    </div>
+    <div class="tools-row">
+      <span class="tools-name">NotebookLM</span>
+      <span class="tools-price">免費</span>
+    </div>
+    <div class="tools-row">
+      <span class="tools-name">Canva</span>
+      <span class="tools-price">免費</span>
+    </div>
+    <div class="tools-row">
+      <span class="tools-name">Notion</span>
+      <span class="tools-price">免費</span>
+    </div>
+    <div class="tools-row">
+      <span class="tools-name">Google Workspace</span>
+      <span class="tools-price">免費</span>
+    </div>
+    <div class="tools-highlight">
+      <span>唯一的月費</span>
+      <span class="accent">= Claude</span>
+    </div>
+  </div>
+  <p class="tagline">一開始就買一堆工具，是最笨的做法。</p>
+</section>
+
+<!-- Slide 9: Timeline -->
+<section class="slide" id="slide-9">
+  <span class="slide-label">09 · The Journey</span>
+  <span class="slide-number">09 / 13</span>
+  <h2>9 個月的<br>完整弧線</h2>
+  <div class="timeline">
+    <div class="timeline-row">
+      <span class="timeline-month">Month 1</span>
+      <span class="timeline-action">Phase 1 建設</span>
+      <span class="timeline-marker">⬤ 執行</span>
+    </div>
+    <div class="timeline-row">
+      <span class="timeline-month">Month 2-3</span>
+      <span class="timeline-action">內容出、leads 進來</span>
+      <span class="timeline-marker">⬤ 第一個成果</span>
+    </div>
+    <div class="timeline-row">
+      <span class="timeline-month">Month 3-4</span>
+      <span class="timeline-action">"我跟不上了" → Phase 2</span>
+      <span class="timeline-marker">⬤ Upsell</span>
+    </div>
+    <div class="timeline-row">
+      <span class="timeline-month">Month 4-6</span>
+      <span class="timeline-action">管理 + 養客系統運作</span>
+      <span class="timeline-marker">⬤ 執行</span>
+    </div>
+    <div class="timeline-row">
+      <span class="timeline-month">Month 6-7</span>
+      <span class="timeline-action">轉化率提升、客戶增加</span>
+      <span class="timeline-marker">⬤ 穩定期</span>
+    </div>
+    <div class="timeline-row">
+      <span class="timeline-month">Month 7-9</span>
+      <span class="timeline-action">"想要更快" → Phase 3</span>
+      <span class="timeline-marker">⬤ Upsell</span>
+    </div>
+    <div class="timeline-row">
+      <span class="timeline-month">Month 9+</span>
+      <span class="timeline-action">完整運作、可以被複製</span>
+      <span class="timeline-marker">⬤ Case Study</span>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 10: Self-diagnosis -->
+<section class="slide" id="slide-10">
+  <span class="slide-label">10 · Where Are You?</span>
+  <span class="slide-number">10 / 13</span>
+  <h2>你現在<br>在哪個 Phase？</h2>
+  <div class="diagnosis">
+    <div class="diag-group">
+      <div class="diag-phase">PHASE 1</div>
+      <div class="diag-item"><span class="checkbox"></span>沒有穩定的內容</div>
+      <div class="diag-item"><span class="checkbox"></span>有曝光但沒有 leads</div>
+      <div class="diag-item"><span class="checkbox"></span>Proposal 都從零開始</div>
+      <div class="diag-item"><span class="checkbox"></span>不知道差異化在哪</div>
+      <div class="diag-conclusion">→ 從 Phase 1 開始</div>
+    </div>
+    <div class="diag-group">
+      <div class="diag-phase">PHASE 2</div>
+      <div class="diag-item"><span class="checkbox"></span>Leads 進來跟不上</div>
+      <div class="diag-item"><span class="checkbox"></span>忘記 follow up</div>
+      <div class="diag-item"><span class="checkbox"></span>想養客但沒方法</div>
+      <div class="diag-item"><span class="checkbox"></span>客戶記憶靠腦袋</div>
+      <div class="diag-conclusion">→ 直接進 Phase 2</div>
+    </div>
+    <div class="diag-group">
+      <div class="diag-phase">PHASE 3</div>
+      <div class="diag-item"><span class="checkbox"></span>系統都在運作</div>
+      <div class="diag-item"><span class="checkbox"></span>但時間還是不夠</div>
+      <div class="diag-item"><span class="checkbox"></span>想要自動化</div>
+      <div class="diag-item"><span class="checkbox"></span>準備投資工具</div>
+      <div class="diag-conclusion">→ Phase 3 升級</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 11: What I am / am not -->
+<section class="slide" id="slide-11">
+  <span class="slide-label">11 · Positioning</span>
+  <span class="slide-number">11 / 13</span>
+  <h2>我跟其他人<br>不一樣</h2>
+  <div class="identity">
+    <div class="identity-col">
+      <div class="identity-col-title">我不是</div>
+      <ul class="identity-list">
+        <li>影片代拍剪輯</li>
+        <li>AI 課程老師</li>
+        <li>品牌顧問（只給建議）</li>
+        <li>社群代操</li>
+      </ul>
+    </div>
+    <div class="identity-col am">
+      <div class="identity-col-title">我是</div>
+      <ul class="identity-list">
+        <li>系統建構者</li>
+        <li>我建、你跑</li>
+        <li>四週交付</li>
+        <li class="highlight">建好之後<br>你自己能跑</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 12: Next step -->
+<section class="slide" id="slide-12">
+  <span class="slide-label">12 · Next Step</span>
+  <span class="slide-number">12 / 13</span>
+  <h2>如果方向對<br>下一步是這樣</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">Discovery Call</div>
+        <div class="step-desc">60-90 分鐘 · 我深入了解你的狀況</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">Positioning Doc + 方案</div>
+        <div class="step-desc">3-5 天後 · 我給你個人定位草案 + 起步方案</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">決定要不要開始</div>
+        <div class="step-desc">沒有壓力 · 看了不 fit 就算了</div>
+      </div>
+    </div>
+  </div>
+  <p class="soft-pressure">我不是在賣你東西。<br>是在找對的人一起建。</p>
+</section>
+
+<!-- Slide 13: Closing -->
+<section class="slide" id="slide-13">
+  <span class="slide-label">13 · Thank You</span>
+  <span class="slide-number">13 / 13</span>
+  <h1>謝謝</h1>
+  <p class="lead">有任何問題，現在就問。</p>
+  <div class="signature">
+    <strong>Bowie Saw</strong><br>
+    18 年品牌 × AI 系統建構者<br>
+    @bowiesaw
+  </div>
+</section>
+
+<script>
+// Navigation dots
+const slides = document.querySelectorAll('.slide');
+const navDots = document.getElementById('navDots');
+
+slides.forEach((slide, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'nav-dot';
+  dot.setAttribute('aria-label', `Slide ${i + 1}`);
+  dot.addEventListener('click', () => {
+    slide.scrollIntoView({ behavior: 'smooth' });
+  });
+  navDots.appendChild(dot);
+});
+
+// Update active dot on scroll
+const dots = document.querySelectorAll('.nav-dot');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const index = Array.from(slides).indexOf(entry.target);
+      dots.forEach(d => d.classList.remove('active'));
+      dots[index]?.classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(slide => observer.observe(slide));
+
+// Keyboard navigation
+let currentSlide = 0;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    if (currentSlide < slides.length - 1) {
+      currentSlide++;
+      slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+    }
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    if (currentSlide > 0) {
+      currentSlide--;
+      slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+    }
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    currentSlide = 0;
+    slides[0].scrollIntoView({ behavior: 'smooth' });
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    currentSlide = slides.length - 1;
+    slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+// Update currentSlide based on scroll
+slides.forEach((slide, i) => {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) currentSlide = i;
+    });
+  }, { threshold: 0.5 });
+  obs.observe(slide);
+});
+</script>
+
+</body>
+</html>

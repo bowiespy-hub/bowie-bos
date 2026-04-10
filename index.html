@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Operating System · Bowie Saw</title>
+<meta name="description" content="讓你不用變成 marketer，也能有 marketer 的產出。從內容到成交的整合系統。">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F7F5F0;
+  --text: #141414;
+  --text-soft: #333;
+  --accent: #E85D04;
+  --accent-soft: rgba(232, 93, 4, 0.08);
+  --muted: #8B8680;
+  --line: rgba(20, 20, 20, 0.1);
+  --line-strong: rgba(20, 20, 20, 0.2);
+  --card: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Helvetica Neue", sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Layout */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.container-wide {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  section { padding: 7rem 0; }
+}
+
+/* Header */
+.site-header {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(247, 245, 240, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100;
+}
+.site-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.site-logo {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 1rem;
+}
+.site-logo span { color: var(--accent); }
+.site-nav {
+  display: none;
+  gap: 2rem;
+  font-size: 0.9rem;
+}
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.site-nav a:hover { color: var(--text); }
+@media (min-width: 768px) {
+  .site-nav { display: flex; }
+}
+
+/* Hero */
+.hero {
+  padding: 7rem 0 5rem;
+}
+.hero-eyebrow {
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.hero h1 .break { display: block; }
+.hero-sub {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  color: var(--muted);
+  max-width: 40rem;
+  line-height: 1.5;
+}
+.hero-meta {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.hero-meta strong { color: var(--text); }
+
+/* Section eyebrow + heading */
+.section-eyebrow {
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+
+p {
+  font-size: 1.0625rem;
+  color: var(--text-soft);
+  margin-bottom: 1.25rem;
+  max-width: 40rem;
+}
+
+p.lead {
+  font-size: clamp(1.125rem, 1.8vw, 1.4rem);
+  color: var(--text);
+  max-width: 45rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.accent { color: var(--accent); }
+.highlight-box {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+  max-width: 45rem;
+}
+.highlight-box p {
+  font-size: 1.125rem;
+  color: var(--text);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Problem callouts */
+.problem-list {
+  display: grid;
+  gap: 1.5rem;
+  margin: 3rem 0;
+  max-width: 50rem;
+}
+.problem-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.problem-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5rem;
+}
+.problem-title {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+}
+.problem-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Funnel visual */
+.funnel-visual {
+  margin: 3rem 0;
+  padding: 3rem 2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-align: center;
+}
+.funnel-stages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.funnel-stage {
+  padding: 0.75rem 1.25rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+.funnel-arrow { color: var(--muted); font-weight: 700; }
+.funnel-journey {
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* Stage explanation */
+.stages-explained {
+  display: grid;
+  gap: 1rem;
+  margin: 3rem 0;
+}
+.stage-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.stage-row:last-child { border-bottom: none; }
+.stage-name {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  min-width: 6.5rem;
+}
+.stage-desc {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.stage-desc strong { color: var(--text); font-weight: 700; }
+
+/* Phase cards */
+.phase-cards {
+  display: grid;
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+@media (min-width: 768px) {
+  .phase-cards { grid-template-columns: repeat(3, 1fr); }
+}
+.phase-card {
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  position: relative;
+}
+.phase-card.featured {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.phase-card.featured .phase-card-number { color: var(--accent); }
+.phase-card.featured .phase-card-sub { color: rgba(247, 245, 240, 0.65); }
+.phase-card.featured .phase-card-list li { color: rgba(247, 245, 240, 0.85); }
+.phase-card-badge {
+  position: absolute;
+  top: -0.75rem;
+  right: 1.5rem;
+  background: var(--accent);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+}
+.phase-card-number {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+.phase-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+}
+.phase-card-sub {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+.phase-card-list {
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.phase-card-list li {
+  color: var(--muted);
+  padding-left: 1rem;
+  position: relative;
+}
+.phase-card-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Module grid */
+.modules-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 2.5rem 0;
+}
+@media (min-width: 600px) {
+  .modules-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.module-card {
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+.module-code {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+.module-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.module-zh {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.module-solves {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.module-solves strong {
+  display: block;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Tools table */
+.tools-table {
+  margin: 2.5rem 0;
+  max-width: 40rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.tools-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+.tools-row:last-child { border-bottom: none; }
+.tools-name { font-weight: 600; }
+.tools-price { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tools-price.paid {
+  color: var(--accent);
+  font-weight: 700;
+}
+.tools-total {
+  background: var(--text);
+  color: var(--bg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.tools-total .accent { color: var(--accent); }
+
+/* Timeline */
+.timeline-vis {
+  margin: 2.5rem 0;
+}
+.timeline-row {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.timeline-row:last-child { border-bottom: none; }
+.timeline-time {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.timeline-content {
+  font-size: 1rem;
+}
+.timeline-content strong { display: block; margin-bottom: 0.25rem; }
+.timeline-content span { color: var(--muted); font-size: 0.9rem; }
+.timeline-content.upsell { color: var(--accent); }
+
+/* Identity grid */
+.identity-grid {
+  display: grid;
+  gap: 2rem;
+  margin: 2.5rem 0;
+}
+@media (min-width: 768px) {
+  .identity-grid { grid-template-columns: 1fr 1fr; }
+}
+.identity-col {
+  padding: 2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.identity-col h4 {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+.identity-col.am {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.identity-col.am h4 { color: rgba(247, 245, 240, 0.6); }
+.identity-col ul {
+  list-style: none;
+}
+.identity-col li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.identity-col.am li {
+  color: var(--bg);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom-color: rgba(247, 245, 240, 0.1);
+}
+.identity-col li:last-child { border-bottom: none; }
+
+/* Diagnosis */
+.diagnosis-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+@media (min-width: 768px) {
+  .diagnosis-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.diag-col {
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.diag-phase {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+.diag-col h4 {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+.diag-item {
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  color: var(--text-soft);
+}
+.diag-item::before {
+  content: '□';
+  color: var(--muted);
+  font-size: 1.1em;
+  flex-shrink: 0;
+}
+.diag-col .match {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* CTA section */
+.cta-section {
+  padding: 6rem 0 !important;
+  background: var(--text);
+  color: var(--bg);
+  text-align: center;
+  border: none;
+}
+.cta-section .section-eyebrow { color: var(--accent); }
+.cta-section h2 {
+  color: var(--bg);
+  margin-bottom: 1.5rem;
+}
+.cta-section p.lead {
+  color: rgba(247, 245, 240, 0.8);
+  margin: 0 auto 2.5rem;
+}
+.cta-steps {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2.5rem auto;
+  max-width: 35rem;
+  text-align: left;
+}
+.cta-step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1.25rem;
+  background: rgba(247, 245, 240, 0.05);
+  border-left: 2px solid var(--accent);
+}
+.cta-step-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 2rem;
+}
+.cta-step-content strong {
+  display: block;
+  color: var(--bg);
+  margin-bottom: 0.2rem;
+}
+.cta-step-content span {
+  color: rgba(247, 245, 240, 0.65);
+  font-size: 0.9rem;
+}
+.cta-button {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  margin-top: 2rem;
+  transition: transform 0.2s, background 0.2s;
+}
+.cta-button:hover {
+  transform: translateY(-1px);
+  background: #D45100;
+}
+.cta-subtext {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(247, 245, 240, 0.5);
+}
+
+/* Footer */
+footer {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer strong { color: var(--text); }
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-logo">BOS<span>.</span></div>
+    <nav class="site-nav">
+      <a href="#problem">The Problem</a>
+      <a href="#solution">The System</a>
+      <a href="#phases">Phases</a>
+      <a href="#tools">Tools</a>
+      <a href="#start">Start</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Brand Operating System</div>
+    <h1>
+      讓你不用變成 marketer，
+      <span class="break">也能有 marketer 的產出。</span>
+    </h1>
+    <p class="hero-sub">
+      從內容到成交的整合系統。專為獨立業務人員設計。
+      你只要負責賣，剩下的交給系統。
+    </p>
+    <div class="hero-meta">
+      <div>設計者：<strong>Bowie Saw</strong></div>
+      <div>18 年品牌背景</div>
+      <div>AI 系統建構者</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-eyebrow">01 · The Problem</div>
+    <h2>你正在做三份工<br>但一個人做不完</h2>
+    <p class="lead">
+      做業務的人都知道——賣房 / 賣保單只是其中一部分。
+      你同時還在做內容、管理 leads、做 proposal、維護老客戶。
+    </p>
+    <p>
+      這些事每一件都重要。少了任何一個，業績都會掉。
+      但它們加起來的工作量，是一個 agent 一天塞不進去的。
+    </p>
+
+    <div class="problem-list">
+      <div class="problem-item">
+        <div class="problem-num">01</div>
+        <div>
+          <div class="problem-title">銷售是你的本業</div>
+          <div class="problem-desc">見客戶、看房、談 proposal、跟進、close。這些事不會消失。</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-num">02</div>
+        <div>
+          <div class="problem-title">內容是為了品牌</div>
+          <div class="problem-desc">不做內容你消失。做了內容但沒系統，你會斷。</div>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-num">03</div>
+        <div>
+          <div class="problem-title">客戶管理是為了不漏單</div>
+          <div class="problem-desc">Leads 進來、跟進、follow up、維護關係。忘記一個，可能就是一單。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p>大部分 agent 的問題，不是不夠努力。是這些事情沒有接起來。</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT FAILS -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">02 · What Doesn't Work</div>
+    <h2>為什麼一般的做法<br>解決不了這個問題</h2>
+
+    <h3>拍片外包</h3>
+    <p>一支影片幾千塊。而且只解決一個環節——拍出來了，然後呢？下一支誰來規劃？Leads 進來誰來跟？</p>
+
+    <h3>自己硬做</h3>
+    <p>週末拿著手機自己拍。第一個月撐得住，第二個月開始斷。沒有系統的內容，都是一次性的。</p>
+
+    <h3>上 AI 課</h3>
+    <p>學了怎麼下 prompt，回到家打開 ChatGPT，還是不知道要叫它做什麼。工具會用，不代表有成果。</p>
+
+    <h3>買一堆工具</h3>
+    <p>Zapier、Make、HubSpot、Notion、Canva Pro... 每個月訂閱費一大堆。工具沒串起來，錢就是白花。</p>
+
+    <div class="highlight-box">
+      <p>你缺的不是工具，是系統。工具是零件。系統是生產線。</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE SOLUTION -->
+<section id="solution">
+  <div class="container-wide">
+    <div class="section-eyebrow">03 · The BOS Funnel</div>
+    <h2>從陌生人到成交<br>中間有五個關卡</h2>
+    <p class="lead">
+      一個人從看到你到跟你成交，中間會經過五個階段。
+      大部分 agent 只做了第一個——曝光。後面四個全部靠運氣。
+    </p>
+
+    <div class="funnel-visual">
+      <div class="funnel-stages">
+        <span class="funnel-stage">ATTRACT</span>
+        <span class="funnel-arrow">→</span>
+        <span class="funnel-stage">CAPTURE</span>
+        <span class="funnel-arrow">→</span>
+        <span class="funnel-stage">NURTURE</span>
+        <span class="funnel-arrow">→</span>
+        <span class="funnel-stage">CONVERT</span>
+        <span class="funnel-arrow">→</span>
+        <span class="funnel-stage">RETAIN</span>
+      </div>
+      <div class="funnel-journey">
+        陌生人 &nbsp;→&nbsp; 看過你 &nbsp;→&nbsp; 信任你 &nbsp;→&nbsp; 跟你談 &nbsp;→&nbsp; 幫你轉介
+      </div>
+    </div>
+
+    <div class="stages-explained">
+      <div class="stage-row">
+        <div class="stage-name">ATTRACT</div>
+        <div class="stage-desc"><strong>吸引。</strong>用內容讓對的人看到你。但不只是流量——是會想找你聊的流量。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">CAPTURE</div>
+        <div class="stage-desc"><strong>捕捉。</strong>把看到你的人變成你的聯絡人。這是大部分 agent 沒做的環節。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">NURTURE</div>
+        <div class="stage-desc"><strong>養客。</strong>在你自己的地盤慢慢養他、讓他信任你，直到他準備好談。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">CONVERT</div>
+        <div class="stage-desc"><strong>轉化。</strong>從「有興趣」到「跟你成交」——有系統地追、不漏單。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-name">RETAIN</div>
+        <div class="stage-desc"><strong>維護。</strong>成交之後的長期關係，讓他幫你帶來下一個客戶。</div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <p>我做的事——把這五個關卡全部接起來。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section id="phases">
+  <div class="container-wide">
+    <div class="section-eyebrow">04 · Three Phases</div>
+    <h2>不用一次做完<br>分三個階段</h2>
+    <p class="lead">
+      五個階段的系統聽起來很大，但你不需要一次建。
+      我把整套系統拆成三個階段，每一階段解決你當下最痛的問題。
+    </p>
+
+    <div class="phase-cards">
+      <div class="phase-card featured">
+        <div class="phase-card-badge">FROM HERE</div>
+        <div class="phase-card-number">PHASE 01</div>
+        <div class="phase-card-title">有內容<br>有案源</div>
+        <div class="phase-card-sub">解決你現在每天在掙扎的事情</div>
+        <ul class="phase-card-list">
+          <li>品牌定位清楚</li>
+          <li>內容穩定產出</li>
+          <li>Leads 開始進來</li>
+          <li>Proposal 時間減半</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-card-number">PHASE 02</div>
+        <div class="phase-card-title">管得住<br>跟得上</div>
+        <div class="phase-card-sub">當你 leads 多到顧不過來</div>
+        <ul class="phase-card-list">
+          <li>Lead pipeline 管理</li>
+          <li>自動跟進提醒</li>
+          <li>養客系統（Telegram）</li>
+          <li>客戶對話的記憶系統</li>
+        </ul>
+      </div>
+
+      <div class="phase-card">
+        <div class="phase-card-number">PHASE 03</div>
+        <div class="phase-card-title">自動跑<br>穩成交</div>
+        <div class="phase-card-sub">當你想規模化但時間不夠</div>
+        <ul class="phase-card-list">
+          <li>Smart auto-reply</li>
+          <li>自動跟進序列</li>
+          <li>Lead scoring</li>
+          <li>生日 / 節日自動觸達</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>
+      <strong>核心原則：</strong>每一個階段，都會自然產生下一個階段的需求。
+      你 Phase 1 做完，開始有 leads 進來，你會自己感覺到「我需要 Phase 2」。
+      這不是推銷，是順理成章的下一步。
+    </p>
+  </div>
+</section>
+
+<!-- PHASE 1 DEEP DIVE -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">05 · Phase 1 Detail</div>
+    <h2>Phase 1 ·<br>四個模塊</h2>
+    <p class="lead">
+      這是大部分人的起點。4-6 週內完成，工具只需要 Claude 的月費。
+      做完之後你會感受到三件事：你有內容節奏了、leads 開始進來了、做 proposal 變快了。
+    </p>
+
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-code">M1</div>
+        <div class="module-title">Brand Foundation</div>
+        <div class="module-zh">品牌地基</div>
+        <div class="module-solves">
+          <strong>Solves</strong>
+          你知道自己做房產，但講不出自己的差異化。結果內容說不上有力的話。
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-code">M2</div>
+        <div class="module-title">Content Engine</div>
+        <div class="module-zh">內容引擎</div>
+        <div class="module-solves">
+          <strong>Solves</strong>
+          你每週不知道要發什麼，或者每次發文都從零開始想。
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-code">M3</div>
+        <div class="module-title">Lead Magnet</div>
+        <div class="module-zh">名單磁鐵</div>
+        <div class="module-solves">
+          <strong>Solves</strong>
+          你有曝光但沒有「可追蹤的 leads」。陌生人看了就走，從不留資料。
+        </div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-code">M4</div>
+        <div class="module-title">Proposal Toolkit</div>
+        <div class="module-zh">提案工具包</div>
+        <div class="module-solves">
+          <strong>Solves</strong>
+          你每次做 proposal 都從空白開始。同一種內容重複做 N 次。
+        </div>
+      </div>
+    </div>
+
+    <p>
+      這四個模塊不是隨便湊的。它們是一個完整的 loop：
+      <strong>你是誰</strong>（M1）→ <strong>你在說什麼</strong>（M2）→ <strong>你在收什麼</strong>（M3）→ <strong>你怎麼接住</strong>（M4）。
+      每一個模塊連著下一個。做完第一個月，你會感覺自己變成「一個有系統的 agent」。
+    </p>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="section-eyebrow">06 · Your Stack</div>
+    <h2>你只需要<br>這些工具</h2>
+    <p class="lead">
+      很多人以為做系統要一堆訂閱。不是。Phase 1 你的月費只有 USD 20。
+      其他全部用免費版——夠用了。
+    </p>
+
+    <div class="tools-table">
+      <div class="tools-row">
+        <span class="tools-name">Claude AI</span>
+        <span class="tools-price paid">USD 20 / 月</span>
+      </div>
+      <div class="tools-row">
+        <span class="tools-name">NotebookLM</span>
+        <span class="tools-price">免費</span>
+      </div>
+      <div class="tools-row">
+        <span class="tools-name">Canva</span>
+        <span class="tools-price">免費</span>
+      </div>
+      <div class="tools-row">
+        <span class="tools-name">Notion</span>
+        <span class="tools-price">免費</span>
+      </div>
+      <div class="tools-row">
+        <span class="tools-name">Google Workspace</span>
+        <span class="tools-price">免費</span>
+      </div>
+      <div class="tools-total">
+        <span>每月總成本</span>
+        <span class="accent">USD 20</span>
+      </div>
+    </div>
+
+    <p>
+      等你 Phase 1 跑順了、真的感覺需要更快，我們再考慮 Phase 2 或 Phase 3 的工具。
+      <strong>一開始就買一堆工具是最笨的做法</strong>——工具不會用等於浪費錢。
+    </p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">07 · The Journey</div>
+    <h2>9 個月的<br>完整弧線</h2>
+    <p class="lead">
+      這是一個典型客戶的時間表。從現在的狀態到完整運作，大約 9 個月。
+      但你現在只需要做第一個 4-6 週的決定。
+    </p>
+
+    <div class="timeline-vis">
+      <div class="timeline-row">
+        <div class="timeline-time">Month 1</div>
+        <div class="timeline-content">
+          <strong>Phase 1 建設</strong>
+          <span>定位 / 內容系統 / Lead magnet / Proposal 工具包</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-time">Month 2-3</div>
+        <div class="timeline-content">
+          <strong>內容出、leads 進來</strong>
+          <span>第一個成果點出現</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-time">Month 3-4</div>
+        <div class="timeline-content upsell">
+          <strong>&quot;我跟不上了&quot; → 進 Phase 2</strong>
+          <span>成功帶來新痛點：管理和跟進的需要</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-time">Month 4-6</div>
+        <div class="timeline-content">
+          <strong>Phase 2 運作</strong>
+          <span>Lead pipeline、養客、follow-up 系統</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-time">Month 6-7</div>
+        <div class="timeline-content">
+          <strong>轉化率提升</strong>
+          <span>客戶更多、漏單更少</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-time">Month 7-8</div>
+        <div class="timeline-content upsell">
+          <strong>&quot;想要自動化&quot; → 進 Phase 3</strong>
+          <span>規模化的瓶頸出現</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-time">Month 9+</div>
+        <div class="timeline-content">
+          <strong>完整運作</strong>
+          <span>BOS 全系統跑起來，可以被複製</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDENTITY -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">08 · What I Am</div>
+    <h2>我跟其他人<br>不一樣</h2>
+    <p class="lead">
+      市場上有很多人幫業務做內容、教 AI、做品牌顧問。我不是其中任何一個。
+    </p>
+
+    <div class="identity-grid">
+      <div class="identity-col">
+        <h4>我不是</h4>
+        <ul>
+          <li>影片代拍剪輯</li>
+          <li>AI 課程老師</li>
+          <li>品牌顧問（只給建議）</li>
+          <li>社群代操</li>
+          <li>你的外包團隊</li>
+        </ul>
+      </div>
+      <div class="identity-col am">
+        <h4>我是</h4>
+        <ul>
+          <li>系統建構者</li>
+          <li>我建、你跑</li>
+          <li>4-6 週交付</li>
+          <li>建好之後你自己能跑</li>
+          <li>不是依賴，是獨立</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>
+      差別很簡單：一般的人賣服務——你付錢，他做事。我賣的是系統——我建好，你自己跑。
+      所以我們合作結束之後，你不需要繼續依賴我。你手上有一套會自己跑的生產線。
+    </p>
+  </div>
+</section>
+
+<!-- DIAGNOSIS -->
+<section>
+  <div class="container-wide">
+    <div class="section-eyebrow">09 · Where Are You?</div>
+    <h2>你現在<br>在哪個 Phase？</h2>
+    <p class="lead">
+      看一下哪些打勾最多。這不是測驗，是幫你自己看清楚你現在真正需要什麼。
+    </p>
+
+    <div class="diagnosis-grid">
+      <div class="diag-col">
+        <div class="diag-phase">PHASE 1</div>
+        <h4>你還在這裡</h4>
+        <div class="diag-item">沒有穩定的內容節奏</div>
+        <div class="diag-item">發文沒有明確主線</div>
+        <div class="diag-item">有曝光但沒有 leads 資料庫</div>
+        <div class="diag-item">每次 proposal 都從零開始</div>
+        <div class="diag-item">講不出自己的差異化</div>
+        <div class="match">→ 從 Phase 1 開始</div>
+      </div>
+
+      <div class="diag-col">
+        <div class="diag-phase">PHASE 2</div>
+        <h4>你已經過了 Phase 1</h4>
+        <div class="diag-item">Leads 進來跟不上</div>
+        <div class="diag-item">忘記 follow up 某些客戶</div>
+        <div class="diag-item">想養客但不知用什麼方式</div>
+        <div class="diag-item">客戶對話靠腦袋記</div>
+        <div class="diag-item">漏單變多</div>
+        <div class="match">→ 直接進 Phase 2</div>
+      </div>
+
+      <div class="diag-col">
+        <div class="diag-phase">PHASE 3</div>
+        <h4>你在規模化瓶頸</h4>
+        <div class="diag-item">系統都在運作</div>
+        <div class="diag-item">但時間還是不夠</div>
+        <div class="diag-item">想要 auto-reply</div>
+        <div class="diag-item">想規模化 leads 處理</div>
+        <div class="diag-item">準備投資工具</div>
+        <div class="match">→ Phase 3 升級</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="start">
+  <div class="container">
+    <div class="section-eyebrow">10 · Next Step</div>
+    <h2>如果方向對<br>下一步是這樣</h2>
+    <p class="lead">
+      三個簡單的步驟。沒有壓力。看完不 fit 就算了。
+    </p>
+
+    <div class="cta-steps">
+      <div class="cta-step">
+        <div class="cta-step-num">01</div>
+        <div class="cta-step-content">
+          <strong>Discovery Call</strong>
+          <span>60-90 分鐘 · 我深入了解你的狀況和目標</span>
+        </div>
+      </div>
+      <div class="cta-step">
+        <div class="cta-step-num">02</div>
+        <div class="cta-step-content">
+          <strong>Positioning Doc + 方案</strong>
+          <span>3-5 天後 · 我給你個人定位草案 + 起步方案</span>
+        </div>
+      </div>
+      <div class="cta-step">
+        <div class="cta-step-num">03</div>
+        <div class="cta-step-content">
+          <strong>決定要不要開始</strong>
+          <span>你看了方案再決定 · 不合適就算了</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="cta-button">約 Discovery Call</a>
+    <div class="cta-subtext">
+      我不是在賣東西。是在找對的人一起建。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>Bowie Saw</strong> · 18 年品牌 × AI 系統建構者</p>
+    <p>Brand Operating System · Kuala Lumpur</p>
+  </div>
+</footer>
+
+</body>
+</html>
