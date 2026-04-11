@@ -1053,7 +1053,7 @@ footer strong { color: var(--text); font-weight: 600; }
       <a href="#problem">問題</a>
       <a href="#solution">解決方案</a>
       <a href="#flow">流程</a>
-      <a href="#case">案例</a>
+      <a href="#why-me">為什麼是我</a>
       <a href="#pricing">投資</a>
     </div>
     <a href="#pricing" class="nav-cta">Pilot 申請</a>
@@ -1501,11 +1501,191 @@ footer strong { color: var(--text); font-weight: 600; }
 </section>
 
 <!-- ============================================
+     WHY ME (18-year track record)
+     ============================================ -->
+<section class="credential" id="why-me">
+  <div class="container-narrow">
+    <span class="section-eyebrow">05 · 為什麼是我</span>
+    <h2 class="section-title">我不是在學怎麼做系統。<br>我是過去 18 年<br>都在做這件事。</h2>
+    <p class="section-sub">
+      BOS 不是我昨天才想到的產品。
+      它是我把 18 年「幫公司做的事」轉化成「給個人用的版本」。
+    </p>
+
+    <div class="credential-grid">
+      <div class="credential-card">
+        <div class="credential-num">18</div>
+        <div class="credential-label">Years</div>
+        <div class="credential-desc">
+          企業品牌行銷實戰 ——
+          不是 self-taught，
+          是公司裡一線 accountable 的 18 年。
+        </div>
+      </div>
+
+      <div class="credential-card">
+        <div class="credential-num">2 → 10</div>
+        <div class="credential-label">Team Growth</div>
+        <div class="credential-desc">
+          當前公司的 marketing 部門：
+          從 2 人開始，我 build system 到 10 人自主運作。
+          這不是帶人，是 systematize 一個部門。
+        </div>
+      </div>
+
+      <div class="credential-card">
+        <div class="credential-num">3</div>
+        <div class="credential-label">Platforms</div>
+        <div class="credential-desc">
+          現在每週管理公司 3 個內容平台。
+          固定 standard、SOP、節奏 ——
+          不靠靈感，靠系統。
+        </div>
+      </div>
+
+      <div class="credential-card">
+        <div class="credential-num">300+</div>
+        <div class="credential-label">People Trained</div>
+        <div class="credential-desc">
+          帶過 300+ 人的團隊訓練。
+          不是教技巧，
+          是教 systematize thinking ——
+          這就是 BOS 的 DNA。
+        </div>
+      </div>
+    </div>
+
+    <div class="credential-story">
+      <p>
+        我做了 18 年都是「幫公司 build 系統」。
+      </p>
+      <p>
+        每到一個地方，我做的都是同一件事 ——
+        把散在人腦袋裡的 know-how，
+        變成一套不需要我也跑得動的 system。
+      </p>
+      <p>
+        最近這一年我發現一件事：
+        我幫公司做的這些東西，
+        其實個人 agent / sales / 專業人士也能用。
+        只是沒有人幫他們 translate。
+      </p>
+      <p>
+        所以我開始 build BOS。
+        先給自己用 ——
+        18 年都在幫公司整理系統，
+        現在我把自己的東西也整理一次。
+      </p>
+      <p>
+        用 Claude 和 AI，我可以做到
+        以前需要 3-5 個人才能做的事。
+        我不再需要靠人力來 scale 一套系統。
+      </p>
+      <p class="credential-story-accent">
+        這就是為什麼我現在可以幫到更多人 ——
+        不是因為我比別人聰明，
+        是因為 AI 讓「一對一深度交付」第一次變得可能。
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ============================================
+   CREDENTIAL SECTION
+   ============================================ */
+.credential {
+  background: var(--bg);
+  padding: 8rem 0;
+}
+
+.credential-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 4rem 0;
+}
+
+@media (min-width: 768px) {
+  .credential-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.credential-card {
+  padding: 2rem 1.5rem;
+  background: var(--gradient-card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-sm);
+}
+
+.credential-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-line);
+}
+
+.credential-num {
+  font-size: clamp(var(--fs-4xl), 5vw, var(--fs-5xl));
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.credential-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.credential-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.credential-story {
+  max-width: 48rem;
+  margin: 4rem auto 0;
+  padding: 3rem;
+  background: var(--bg-soft);
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+
+.credential-story p {
+  font-size: clamp(var(--fs-base), 1.5vw, var(--fs-lg));
+  line-height: 1.7;
+  color: var(--text-soft);
+  margin-bottom: 1.25rem;
+}
+
+.credential-story p:last-child { margin-bottom: 0; }
+
+.credential-story-accent {
+  margin-top: 1.5rem !important;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--accent);
+  color: var(--text) !important;
+  font-weight: 500;
+}
+</style>
+
+<!-- ============================================
      CASE STUDY — BOWIE HIMSELF
      ============================================ -->
 <section class="case" id="case">
   <div class="container-narrow">
-    <span class="section-eyebrow">05 · Case Study #0</span>
+    <span class="section-eyebrow">06 · Case Study #0</span>
     <h2 class="section-title">為什麼我是<br>我自己的第一個案例。</h2>
     <p class="section-sub">
       我不會給你假的案例。我會給你最真實的一個 ——
@@ -1567,7 +1747,7 @@ footer strong { color: var(--text); font-weight: 600; }
      ============================================ -->
 <section class="pricing" id="pricing">
   <div class="container">
-    <span class="section-eyebrow center">06 · 你的投資</span>
+    <span class="section-eyebrow center">07 · 你的投資</span>
     <h2 class="section-title center">Pilot 限定 · 前 5 位朋友</h2>
     <p class="section-sub center">
       2026 是 BOS 的 launch year。前 5 個朋友拿到的是 pilot 價
