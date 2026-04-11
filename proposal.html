@@ -1795,65 +1795,1014 @@ footer strong { color: var(--text); font-weight: 600; }
   line-height: 1.5;
   margin: 0;
 }
+
+/* ============================================
+   CASE STUDY #0 — VISUAL
+   ============================================ */
+.case-hero {
+  background: var(--bg);
+  padding: 8rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-hero::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.case-hero-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.case-hero-title {
+  font-size: clamp(var(--fs-4xl), 6vw, var(--fs-6xl));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 1rem 0 2rem;
+}
+
+.case-hero-title .accent-word {
+  background: linear-gradient(135deg, var(--accent) 0%, #F4A261 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.case-hero-lead {
+  font-size: clamp(var(--fs-lg), 2vw, var(--fs-2xl));
+  color: var(--text-muted);
+  max-width: 36rem;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.case-hero-lead strong { color: var(--text); font-weight: 700; }
+
+/* Dual Panel */
+.case-dual {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: stretch;
+  max-width: 1000px;
+  margin: 0 auto 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .case-dual {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.case-panel {
+  padding: 3rem 2rem;
+  border-radius: 24px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.case-panel.past {
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  color: var(--text-muted);
+}
+
+.case-panel.now {
+  background: var(--bg-dark);
+  color: white;
+  box-shadow: var(--shadow-xl);
+  transform: scale(1.02);
+}
+
+.case-panel.now::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(232, 93, 4, 0.25) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.case-panel-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.case-panel.past .case-panel-label { color: var(--text-muted); }
+.case-panel.now .case-panel-label { color: var(--accent); }
+
+.case-panel-number {
+  font-size: clamp(4rem, 10vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.case-panel.past .case-panel-number { color: var(--text-muted); }
+.case-panel.now .case-panel-number { color: white; }
+
+.case-panel-number span {
+  font-size: 0.4em;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.case-panel-desc {
+  font-size: var(--fs-base);
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid;
+  position: relative;
+  z-index: 1;
+}
+
+.case-panel.past .case-panel-desc { border-color: var(--line-strong); }
+.case-panel.now .case-panel-desc { border-color: rgba(255, 255, 255, 0.2); }
+
+.case-panel-items {
+  list-style: none;
+  text-align: left;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+
+.case-panel-items li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.case-panel.past .case-panel-items li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.case-panel.now .case-panel-items li {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.case-panel.now .case-panel-items li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Divider */
+.case-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .case-divider { flex-direction: row; gap: 1rem; }
+  .case-divider-line { display: none; }
+}
+
+.case-divider-line {
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+}
+
+.case-divider-label {
+  font-size: 2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Big Statement */
+.case-statement {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto 6rem;
+  padding: 4rem 2rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.case-statement-line-1 {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-statement-line-2,
+.case-statement-line-3 {
+  font-size: clamp(var(--fs-xl), 3vw, var(--fs-3xl));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.case-statement-line-2 span,
+.case-statement-line-3 span {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Timeline */
+.case-timeline {
+  max-width: 900px;
+  margin: 0 auto 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.case-timeline-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.case-timeline-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.case-timeline-header h3 {
+  font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.case-timeline-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .case-timeline-steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+.case-timeline-step {
+  padding: 2rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.case-timeline-step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.case-timeline-step.active {
+  background: var(--bg-dark);
+  color: white;
+  border-color: var(--bg-dark);
+}
+
+.case-timeline-step.active h4 { color: white; }
+.case-timeline-step.active p { color: rgba(255, 255, 255, 0.8); }
+.case-timeline-step.active .case-timeline-year { color: var(--accent); }
+
+.case-timeline-year {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.case-timeline-step h4 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.case-timeline-step p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.case-timeline-step p strong { color: inherit; font-weight: 700; }
+
+/* Pilot note */
+.case-pilot-note {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+}
+
+.case-pilot-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.case-pilot-content h4 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.case-pilot-content p {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.case-pilot-content p strong { color: var(--text); font-weight: 700; }
+
+/* ============================================
+   ORIGIN STORY · AUTHENTIC
+   ============================================ */
+.origin {
+  background: var(--bg);
+  padding: 8rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.origin::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.origin::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(232, 93, 4, 0.04) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.origin > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Origin Header */
+.origin-header {
+  text-align: center;
+  max-width: 52rem;
+  margin: 0 auto 6rem;
+}
+
+.origin-title {
+  font-size: clamp(var(--fs-4xl), 6vw, var(--fs-6xl));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 1rem 0 2rem;
+}
+
+.origin-title .accent-word {
+  background: linear-gradient(135deg, var(--accent) 0%, #F4A261 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.origin-lead {
+  font-size: clamp(var(--fs-lg), 2vw, var(--fs-2xl));
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.origin-lead strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Turning Point */
+.origin-turn {
+  max-width: 48rem;
+  margin: 0 auto 6rem;
+  padding: 4rem 3rem;
+  background: var(--bg-dark);
+  color: white;
+  border-radius: 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.origin-turn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(232, 93, 4, 0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.origin-turn > * { position: relative; z-index: 1; }
+
+.origin-turn-tag {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: rgba(232, 93, 4, 0.15);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.origin-turn-quote {
+  font-size: clamp(var(--fs-3xl), 5vw, var(--fs-5xl));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: white;
+}
+
+.origin-turn-quote .accent-word {
+  color: var(--accent);
+}
+
+.origin-turn-sub {
+  font-size: clamp(var(--fs-base), 1.8vw, var(--fs-xl));
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.origin-turn-sub strong {
+  color: white;
+  font-weight: 700;
+}
+
+/* Workflow */
+.origin-workflow {
+  max-width: 1100px;
+  margin: 0 auto 6rem;
+}
+
+.origin-workflow-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.origin-workflow-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.origin-workflow-header h3 {
+  font-size: clamp(var(--fs-2xl), 3.5vw, var(--fs-3xl));
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.origin-workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .origin-workflow-steps { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .origin-workflow-steps {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+.origin-step {
+  padding: 1.5rem 1rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.origin-step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-line);
+}
+
+.origin-step-num {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.origin-step-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.origin-step h4 {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.origin-step p {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Distinction */
+.origin-distinction {
+  max-width: 1000px;
+  margin: 0 auto 6rem;
+}
+
+.origin-distinction-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.origin-distinction-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.origin-distinction-header h3 {
+  font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.origin-contrast {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .origin-contrast { grid-template-columns: 1fr 1fr; }
+}
+
+.origin-contrast-card {
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.origin-contrast-card.wrong {
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  opacity: 0.85;
+}
+
+.origin-contrast-card.right {
+  background: var(--bg-dark);
+  color: white;
+  box-shadow: var(--shadow-xl);
+}
+
+.origin-contrast-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.origin-contrast-card h4 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid;
+}
+
+.origin-contrast-card.wrong h4 {
+  color: var(--text-muted);
+  border-color: var(--line-strong);
+}
+
+.origin-contrast-card.right h4 {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.origin-contrast-card ul {
+  list-style: none;
+  font-size: var(--fs-sm);
+  line-height: 1.9;
+}
+
+.origin-contrast-card.wrong ul li {
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.origin-contrast-card.wrong ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+}
+
+.origin-contrast-card.right ul li {
+  color: rgba(255, 255, 255, 0.9);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.origin-contrast-card.right ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Core Belief / North Star */
+.origin-belief {
+  max-width: 52rem;
+  margin: 0 auto 6rem;
+  padding: 5rem 3rem;
+  background: linear-gradient(135deg, rgba(232, 93, 4, 0.06) 0%, rgba(232, 93, 4, 0.12) 100%);
+  border: 2px solid var(--accent);
+  border-radius: 32px;
+  text-align: center;
+  position: relative;
+}
+
+.origin-belief::before {
+  content: '"';
+  position: absolute;
+  top: -2rem;
+  left: 3rem;
+  font-size: 10rem;
+  color: var(--accent);
+  opacity: 0.15;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.origin-belief-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.origin-belief-quote {
+  font-size: clamp(var(--fs-3xl), 5vw, var(--fs-5xl));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.origin-belief-quote span {
+  background: linear-gradient(135deg, var(--accent) 0%, #F4A261 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.origin-belief-punch {
+  font-size: clamp(var(--fs-base), 1.8vw, var(--fs-xl));
+  color: var(--text-soft);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.origin-belief-punch strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Why this matters */
+.origin-why {
+  max-width: 48rem;
+  margin: 0 auto 4rem;
+}
+
+.origin-why-inner {
+  padding: 3rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.origin-why-inner h3 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+.origin-why-inner p {
+  font-size: var(--fs-base);
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.origin-why-inner ul {
+  list-style: none;
+  margin: 1.5rem 0;
+}
+
+.origin-why-inner ul li {
+  padding: 0.75rem 0 0.75rem 2rem;
+  position: relative;
+  font-size: var(--fs-base);
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.origin-why-inner ul li:last-child { border-bottom: none; }
+
+.origin-why-inner ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.origin-why-inner ul li strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.origin-why-punch {
+  margin-top: 2rem !important;
+  padding-top: 2rem;
+  border-top: 2px solid var(--line);
+  font-size: var(--fs-lg) !important;
+  color: var(--text) !important;
+}
+
+.origin-why-punch span {
+  color: var(--accent);
+  font-weight: 700;
+}
 </style>
 
 <!-- ============================================
-     CASE STUDY — BOWIE HIMSELF
+     MY ORIGIN STORY · AUTHENTIC
      ============================================ -->
-<section class="case" id="case">
-  <div class="container-narrow">
-    <span class="section-eyebrow">06 · Case Study #0</span>
-    <h2 class="section-title">為什麼我是<br>我自己的第一個案例。</h2>
-    <p class="section-sub">
-      我不會給你假的案例。我會給你最真實的一個 ——
-      我自己用這套系統 build 我自己。
-      你看到的每一個 module，我都親手 dogfood 過。
-    </p>
+<section class="origin" id="case">
+  <div class="container">
 
-    <div class="case-card">
-      <div class="case-inner">
-        <div class="case-badge">Case #0 · Bowie Saw · 18 年品牌人 × AI 系統建構者</div>
-        <h3>「我 build 這套系統不是為了賣 —<br>是因為我自己需要。」</h3>
+    <!-- Header -->
+    <div class="origin-header">
+      <span class="section-eyebrow">06 · 我的起點</span>
+      <h2 class="origin-title">
+        我做了 18 年品牌，<br>
+        <span class="accent-word">但我自己的內容</span><br>
+        總是最後才做。
+      </h2>
+      <p class="origin-lead">
+        因為 ideation · research · script · caption · 上架 · 看數據 ——<br>
+        每一步都要手動。<br>
+        <strong>我做不到。</strong>
+      </p>
+    </div>
 
-        <div class="case-compare">
-          <div class="case-side">
-            <h4>我的起點</h4>
-            <ul>
-              <li>18 年企業 brand 經驗</li>
-              <li>知道品牌方法但沒系統化</li>
-              <li>有想法但 content 產出不穩</li>
-              <li>腦袋裡有框架但散在各處</li>
-              <li>想幫個人但沒有 playbook</li>
-              <li>用 AI 但沒有 workflow</li>
-            </ul>
-          </div>
+    <!-- Turning Point -->
+    <div class="origin-turn">
+      <div class="origin-turn-tag">Turning Point</div>
+      <h3 class="origin-turn-quote">
+        直到 AI 出現。<br>
+        尤其是 <span class="accent-word">Claude</span>。<br>
+        簡直是我的救星。
+      </h3>
+      <p class="origin-turn-sub">
+        我從 2023 開始用 AI ——<br>
+        不是學怎麼 prompt，<br>
+        是摸索出<strong>跟 AI 對話的邏輯</strong>。
+      </p>
+    </div>
 
-          <div class="case-arrow">→</div>
+    <!-- My Workflow (7-step journey) -->
+    <div class="origin-workflow">
+      <div class="origin-workflow-header">
+        <div class="origin-workflow-eyebrow">My Workflow Now</div>
+        <h3>我每天在用的 — 這就是 BOS 的原型</h3>
+      </div>
 
-          <div class="case-side after">
-            <h4>現在</h4>
-            <ul>
-              <li>BOS 完整架構 · 6 pillar</li>
-              <li>自己的 Claude Project + 7 skill</li>
-              <li>Notion command center 管理所有 client</li>
-              <li>週 3 內容節奏</li>
-              <li>可以複製給任何 client 的 system</li>
-              <li>邊賣邊 refine 的 co-creation model</li>
-            </ul>
-          </div>
+      <div class="origin-workflow-steps">
+        <div class="origin-step">
+          <div class="origin-step-num">01</div>
+          <div class="origin-step-icon">💭</div>
+          <h4>Ideation</h4>
+          <p>Apple Notes 碎片 → Claude 整理進 Idea Library</p>
+        </div>
+        <div class="origin-step">
+          <div class="origin-step-num">02</div>
+          <div class="origin-step-icon">🔍</div>
+          <h4>Research</h4>
+          <p>Claude + NotebookLM 找參考、拆解結構</p>
+        </div>
+        <div class="origin-step">
+          <div class="origin-step-num">03</div>
+          <div class="origin-step-icon">✍️</div>
+          <h4>Script</h4>
+          <p>用我的 voice guide 生成可直接念的腳本</p>
+        </div>
+        <div class="origin-step">
+          <div class="origin-step-num">04</div>
+          <div class="origin-step-icon">📝</div>
+          <h4>Multi-platform Caption</h4>
+          <p>一個影片 → 4 個平台各自語氣</p>
+        </div>
+        <div class="origin-step">
+          <div class="origin-step-num">05</div>
+          <div class="origin-step-icon">📤</div>
+          <h4>Upload</h4>
+          <p>自動化上架</p>
+        </div>
+        <div class="origin-step">
+          <div class="origin-step-num">06</div>
+          <div class="origin-step-icon">📊</div>
+          <h4>Data Capture</h4>
+          <p>上架後自動抓數據回來</p>
+        </div>
+        <div class="origin-step">
+          <div class="origin-step-num">07</div>
+          <div class="origin-step-icon">🧠</div>
+          <h4>Review</h4>
+          <p>我只做復盤和決策</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Distinction -->
+    <div class="origin-distinction">
+      <div class="origin-distinction-header">
+        <div class="origin-distinction-eyebrow">What I See Others Missing</div>
+        <h3>AI video ≠ 個人品牌</h3>
+      </div>
+
+      <div class="origin-contrast">
+        <div class="origin-contrast-card wrong">
+          <div class="origin-contrast-icon">❌</div>
+          <h4>很多人在做的</h4>
+          <ul>
+            <li>沒有鋪排，沒有節奏</li>
+            <li>看到什麼做什麼</li>
+            <li>想到怎樣就隨機</li>
+            <li>AI video 當成「我在做品牌」</li>
+            <li>更快地製造 noise</li>
+          </ul>
         </div>
 
-        <div class="case-insight">
-          💡 <strong>為什麼我 Case #0 對你有意義：</strong>
-          我不是收錢才建這套系統。
-          我是因為自己需要 —— 才 build 出這套東西。
-          你跟我合作 6 個月，你看到的不是 template，
-          是我每天都在用的東西。我不會給你我自己不會用的方法。
-          <br><br>
-          <strong>這就是為什麼 pilot 限定前 5 個朋友。</strong>
-          我要確保每個 pilot 都拿到我親手的品質 ——
-          因為你們的 6 個月案例，會是我未來告訴其他人的故事。
+        <div class="origin-contrast-card right">
+          <div class="origin-contrast-icon">✓</div>
+          <h4>我的堅持</h4>
+          <ul>
+            <li>真實 · 鏡頭內外要一致</li>
+            <li>不會沒關係，慢慢學</li>
+            <li>有鋪排，有節奏</li>
+            <li>AI 是 teaser，不是 brand</li>
+            <li>Clarity of self > volume of output</li>
+          </ul>
         </div>
+      </div>
+    </div>
+
+    <!-- Core Belief — The North Star -->
+    <div class="origin-belief">
+      <div class="origin-belief-eyebrow">My North Star</div>
+      <blockquote class="origin-belief-quote">
+        方法到處都可以學。<br>
+        但人要不斷地<span>學習邏輯和表達</span>。
+      </blockquote>
+      <p class="origin-belief-punch">
+        因為這才是真正讓我們<br>
+        <strong>在這個世代可以跟著 AI 一起前進</strong>的方法。
+      </p>
+    </div>
+
+    <!-- Why This Matters for You -->
+    <div class="origin-why">
+      <div class="origin-why-inner">
+        <h3>這對你意味著什麼？</h3>
+        <p>
+          我不是在教你「怎麼用 AI」。<br>
+          我是在教你：
+        </p>
+        <ul>
+          <li>怎麼 <strong>想清楚</strong> 自己要什麼</li>
+          <li>怎麼 <strong>表達清楚</strong> 給 AI 聽</li>
+          <li>怎麼 <strong>審視</strong> AI 的輸出是否符合你的判斷</li>
+        </ul>
+        <p class="origin-why-punch">
+          工具會換。方法會過時。<br>
+          <span>邏輯和表達的能力不會。</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Pilot limit explanation -->
+    <div class="case-pilot-note">
+      <div class="case-pilot-icon">🌱</div>
+      <div class="case-pilot-content">
+        <h4>為什麼 pilot 限定 5 個朋友</h4>
+        <p>
+          我要確保每個 pilot 都拿到我<strong>親手交付</strong>的品質 ——
+          因為你們的 6 個月案例，
+          會是我未來告訴其他人的故事。
+        </p>
       </div>
     </div>
   </div>
