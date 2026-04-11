@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOS · Brand Operating System</title>
+<meta name="description" content="Your brand, running itself. A 6-month co-creation for independent sales professionals.">
+
+<style>
+/* ============================================
+   RESET + TOKENS
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Apple-inspired minimal palette */
+  --bg: #FBFBFD;
+  --bg-soft: #F5F5F7;
+  --bg-dark: #1D1D1F;
+  --text: #1D1D1F;
+  --text-soft: #424245;
+  --text-muted: #86868B;
+  --line: rgba(0, 0, 0, 0.06);
+  --line-strong: rgba(0, 0, 0, 0.12);
+
+  /* Accent — warm orange, your brand */
+  --accent: #E85D04;
+  --accent-soft: rgba(232, 93, 4, 0.08);
+  --accent-line: rgba(232, 93, 4, 0.25);
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(180deg, #FBFBFD 0%, #F5F5F7 100%);
+  --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+  --gradient-dark: linear-gradient(180deg, #1D1D1F 0%, #2C2C2E 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.08), 0 10px 20px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.12), 0 15px 30px rgba(0, 0, 0, 0.08);
+
+  /* Type scale */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2rem;
+  --fs-4xl: 2.5rem;
+  --fs-5xl: 3.5rem;
+  --fs-6xl: 4.5rem;
+  --fs-7xl: 6rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "PingFang SC", "Microsoft JhengHei", sans-serif;
+  font-feature-settings: "ss01", "ss02", "cv11";
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.container-narrow {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 8rem 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  section { padding: 5rem 0; }
+  .container, .container-narrow { padding: 0 1.5rem; }
+}
+
+/* ============================================
+   NAV
+   ============================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 2rem;
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: none;
+  gap: 2rem;
+  font-size: var(--fs-sm);
+}
+
+.nav-links a {
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  padding: 0.5rem 1.25rem;
+  background: var(--text);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav-cta:hover { transform: scale(1.02); opacity: 0.9; }
+
+@media (min-width: 900px) {
+  .nav-links { display: flex; }
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  padding: 10rem 0 6rem;
+  text-align: center;
+  background: var(--gradient-hero);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 2rem;
+  border: 1px solid var(--accent-line);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, var(--fs-7xl));
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  margin-bottom: 2rem;
+  max-width: 14ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero h1 .accent {
+  background: linear-gradient(135deg, var(--accent) 0%, #F4A261 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+}
+
+.hero-sub {
+  font-size: clamp(var(--fs-lg), 2.5vw, var(--fs-2xl));
+  color: var(--text-muted);
+  font-weight: 400;
+  max-width: 36rem;
+  margin: 0 auto 3rem;
+  line-height: 1.4;
+}
+
+.hero-cta {
+  display: inline-flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--text);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: transparent;
+}
+
+.btn-secondary:hover { color: var(--accent); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.hero-stat-num span { color: var(--accent); }
+
+.hero-stat-label {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   SECTION HEADINGS
+   ============================================ */
+.section-eyebrow {
+  display: block;
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(var(--fs-3xl), 5vw, var(--fs-5xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  max-width: 18ch;
+}
+
+.section-title.center {
+  max-width: 22ch;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-sub {
+  font-size: clamp(var(--fs-lg), 2vw, var(--fs-xl));
+  color: var(--text-muted);
+  max-width: 36rem;
+  line-height: 1.5;
+  margin-bottom: 4rem;
+}
+
+.section-sub.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* ============================================
+   PROBLEM SECTION
+   ============================================ */
+.problems {
+  background: var(--bg);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .problem-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.problem-card {
+  padding: 2.5rem;
+  background: var(--gradient-card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-sm);
+}
+
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-line);
+}
+
+.problem-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--accent-line);
+}
+
+.problem-num {
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.problem-title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.problem-desc {
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+/* ============================================
+   INSIGHT CARD
+   ============================================ */
+.insight {
+  background: var(--bg-dark);
+  color: white;
+  padding: 5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.insight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(232, 93, 4, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.insight-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.insight-quote {
+  font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  max-width: 20ch;
+  margin: 0 auto 1.5rem;
+}
+
+.insight-quote span { color: var(--accent); }
+
+.insight-attribution {
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   SOLUTION / PILLARS
+   ============================================ */
+.solution {
+  background: var(--bg-soft);
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .pillar-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .pillar-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.pillar {
+  padding: 2rem;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar.featured {
+  background: var(--bg-dark);
+  color: white;
+  border-color: var(--bg-dark);
+}
+
+.pillar.featured .pillar-title { color: white; }
+.pillar.featured .pillar-desc { color: rgba(255, 255, 255, 0.6); }
+.pillar.featured .pillar-icon { background: rgba(232, 93, 4, 0.15); border-color: rgba(232, 93, 4, 0.3); }
+.pillar.featured .pillar-num { color: var(--accent); }
+
+.pillar:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.pillar-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--accent);
+  color: white;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pillar-num {
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.pillar-title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.pillar-desc {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+/* ============================================
+   FLOW SECTION (How it works)
+   ============================================ */
+.flow {
+  background: var(--bg);
+}
+
+.flow-timeline {
+  margin-top: 4rem;
+  position: relative;
+  max-width: 50rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.flow-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.flow-step:last-child { border-bottom: none; }
+
+.flow-number {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-dark);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  flex-shrink: 0;
+}
+
+.flow-content h3 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.flow-content .flow-duration {
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.flow-content p {
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.flow-deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.flow-deliverables span {
+  padding: 0.25rem 0.75rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+}
+
+/* ============================================
+   DELIVERABLES GRID
+   ============================================ */
+.deliverables {
+  background: var(--bg-soft);
+}
+
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+
+@media (min-width: 768px) {
+  .deliverables-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .deliverables-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.deliverable-card {
+  padding: 1.75rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.deliverable-card:hover {
+  border-color: var(--accent-line);
+  transform: translateY(-2px);
+}
+
+.deliverable-icon {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deliverable-content h4 {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.deliverable-content p {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+/* ============================================
+   CASE STUDY / DEMO
+   ============================================ */
+.case {
+  background: var(--bg);
+  padding: 8rem 0;
+}
+
+.case-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: 4rem 3rem;
+  margin-top: 4rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.case-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.case-inner { position: relative; z-index: 1; }
+
+.case-badge {
+  display: inline-block;
+  padding: 0.375rem 1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.case-card h3 {
+  font-size: clamp(var(--fs-2xl), 3.5vw, var(--fs-4xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  max-width: 20ch;
+}
+
+.case-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+@media (max-width: 768px) {
+  .case-compare {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.case-side h4 {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.case-side ul {
+  list-style: none;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.case-side ul li::before {
+  content: '—';
+  color: var(--text-muted);
+  margin-right: 0.5rem;
+}
+
+.case-side.after ul li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.case-arrow {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .case-arrow { display: none; }
+}
+
+.case-insight {
+  padding: 1.5rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  font-style: italic;
+  color: var(--text);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  margin-top: 2rem;
+}
+
+/* ============================================
+   PRICING
+   ============================================ */
+.pricing {
+  background: var(--bg-soft);
+  padding: 8rem 0;
+}
+
+.pricing-card {
+  max-width: 640px;
+  margin: 4rem auto 0;
+  background: white;
+  border-radius: 32px;
+  padding: 3rem;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent), #F4A261);
+}
+
+.pricing-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: var(--accent);
+  color: white;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.pricing-title {
+  font-size: clamp(var(--fs-2xl), 3.5vw, var(--fs-3xl));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.pricing-sub {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: var(--fs-base);
+}
+
+.pricing-breakdown {
+  margin: 2rem 0;
+  padding: 2rem;
+  background: var(--bg-soft);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  font-size: var(--fs-base);
+}
+
+.pricing-row.total {
+  margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.pricing-label { color: var(--text-soft); }
+
+.pricing-value {
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-row.total .pricing-value {
+  font-size: var(--fs-2xl);
+  color: var(--accent);
+}
+
+.pricing-perks {
+  list-style: none;
+  margin: 2rem 0;
+}
+
+.pricing-perks li {
+  padding: 0.75rem 0;
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.pricing-perks li:last-child { border-bottom: none; }
+
+.pricing-perks li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--fs-base);
+}
+
+.pricing-note {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--accent-soft);
+  border-radius: 12px;
+  font-size: var(--fs-sm);
+  color: var(--text-soft);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ============================================
+   CTA
+   ============================================ */
+.cta {
+  background: var(--bg-dark);
+  color: white;
+  padding: 8rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(232, 93, 4, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cta-inner { position: relative; z-index: 1; }
+
+.cta h2 {
+  font-size: clamp(var(--fs-3xl), 5vw, var(--fs-5xl));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  max-width: 20ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-sub {
+  font-size: var(--fs-xl);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 3rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 1.25rem 2.5rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: var(--fs-lg);
+  transition: all 0.2s;
+  box-shadow: 0 10px 30px rgba(232, 93, 4, 0.3);
+}
+
+.cta-button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 40px rgba(232, 93, 4, 0.4);
+}
+
+.cta-footnote {
+  margin-top: 2rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: var(--fs-sm);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--bg);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+footer p {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: 0.5rem;
+}
+
+footer strong { color: var(--text); font-weight: 600; }
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAV
+     ============================================ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">BOS<span>.</span></div>
+    <div class="nav-links">
+      <a href="#problem">問題</a>
+      <a href="#solution">解決方案</a>
+      <a href="#flow">流程</a>
+      <a href="#case">案例</a>
+      <a href="#pricing">投資</a>
+    </div>
+    <a href="#pricing" class="nav-cta">Pilot 申請</a>
+  </div>
+</nav>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">🌱 2026 Launch · Pilot Edition</div>
+      <h1>
+        你的品牌，
+        <span class="accent">會自己跑。</span>
+      </h1>
+      <p class="hero-sub">
+        為獨立業務人員打造的品牌系統。
+        不用變成 marketer，也有 marketer 等級的產出。
+      </p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn-primary">開始對話 →</a>
+        <a href="#flow" class="btn-secondary">看看怎麼運作</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span>6</span> 週</div>
+          <div class="hero-stat-label">建立完整系統</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span>5</span></div>
+          <div class="hero-stat-label">2026 Pilot 名額</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">RM <span>808</span></div>
+          <div class="hero-stat-label">平均月費</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PROBLEM
+     ============================================ -->
+<section class="problems" id="problem">
+  <div class="container">
+    <span class="section-eyebrow">01 · 你正在經歷的</span>
+    <h2 class="section-title">你在做三份工，<br>但一個人做不完。</h2>
+    <p class="section-sub">
+      你知道品牌重要。你知道 content 重要。你知道要 follow up leads。
+      但每天的 viewing、提案、開會，讓這些「重要」永遠排在後面。
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🌀</div>
+        <div class="problem-num">Problem 01</div>
+        <h3 class="problem-title">內容沒節奏</h3>
+        <p class="problem-desc">
+          靈感來就發，忙起來就斷。
+          你知道該發但不知道發什麼。
+          每次發完都在想「這樣有用嗎？」
+        </p>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-icon">💧</div>
+        <div class="problem-num">Problem 02</div>
+        <h3 class="problem-title">Leads 進來了但留不住</h3>
+        <p class="problem-desc">
+          Enquiry 散在 WhatsApp、DM、email。
+          你知道有人在等你回，
+          但你不記得跟每個人講到哪。
+        </p>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-icon">📋</div>
+        <div class="problem-num">Problem 03</div>
+        <h3 class="problem-title">每次提案都從零開始</h3>
+        <p class="problem-desc">
+          寫 proposal 花 2 小時，
+          做 presentation 花半天。
+          你知道應該有模板，但沒時間建。
+        </p>
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-icon">🎭</div>
+        <div class="problem-num">Problem 04</div>
+        <h3 class="problem-title">沒人記得你是誰</h3>
+        <p class="problem-desc">
+          你有能力、有成績、
+          但在一百個 agent 裡面，
+          客戶記不住為什麼要選你。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     INSIGHT
+     ============================================ -->
+<section class="insight">
+  <div class="container">
+    <div class="insight-inner">
+      <p class="insight-quote">
+        你缺的不是<span> 努力</span>。<br>
+        你缺的是讓努力<span> 會累積</span>的系統。
+      </p>
+      <div class="insight-attribution">— Bowie · BOS Principle #1</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SOLUTION
+     ============================================ -->
+<section class="solution" id="solution">
+  <div class="container">
+    <span class="section-eyebrow">02 · 解決方案</span>
+    <h2 class="section-title">BOS 把你的業務<br>變成一套會跑的系統。</h2>
+    <p class="section-sub">
+      6 個支柱，一個完整 ecosystem。
+      不是工具拼裝，是一個思維被 system 化之後的結果。
+    </p>
+
+    <div class="pillar-grid">
+      <div class="pillar featured">
+        <div class="pillar-badge">BASE</div>
+        <div class="pillar-icon">🎨</div>
+        <div class="pillar-num">Pillar 01</div>
+        <h3 class="pillar-title">Brand + Content</h3>
+        <p class="pillar-desc">
+          你的定位、聲音、內容主線。
+          AI 驅動的內容引擎，
+          讓內容不再靠靈感。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">📡</div>
+        <div class="pillar-num">Pillar 02</div>
+        <h3 class="pillar-title">Attract</h3>
+        <p class="pillar-desc">
+          Lead magnet、bio link、
+          contact capture 動線。
+          讓陌生人變成你的聯絡人。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-num">Pillar 03</div>
+        <h3 class="pillar-title">Relate</h3>
+        <p class="pillar-desc">
+          CRM + follow-up sequence +
+          retention automation。
+          每個 lead 都有系統照顧。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">✍️</div>
+        <div class="pillar-num">Pillar 04</div>
+        <h3 class="pillar-title">Produce</h3>
+        <p class="pillar-desc">
+          Proposal、market report、
+          presentation 模板。
+          從 2 小時變 20 分鐘。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">📊</div>
+        <div class="pillar-num">Pillar 05</div>
+        <h3 class="pillar-title">Manage</h3>
+        <p class="pillar-desc">
+          Revenue、成本、LTV 追蹤。
+          你看的不是 sales total，
+          是每個客戶的 net profit。
+        </p>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-icon">📚</div>
+        <div class="pillar-num">Pillar 06</div>
+        <h3 class="pillar-title">Knowledge</h3>
+        <p class="pillar-desc">
+          NotebookLM + Claude 客製
+          skill pack。AI 有你的記憶，
+          答案有你的語氣。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     HOW IT WORKS (FLOW)
+     ============================================ -->
+<section class="flow" id="flow">
+  <div class="container-narrow">
+    <span class="section-eyebrow">03 · 怎麼運作</span>
+    <h2 class="section-title">6 週建立 foundation，<br>接下來陪跑 5 個月。</h2>
+    <p class="section-sub">
+      不是一次丟給你一堆工具。是分階段的 co-creation —
+      每一步都有具體交付，每一步你都跟得上。
+    </p>
+
+    <div class="flow-timeline">
+      <div class="flow-step">
+        <div class="flow-number">1</div>
+        <div class="flow-content">
+          <h3>Discovery</h3>
+          <span class="flow-duration">Week 1 · 60-90 min</span>
+          <p>
+            深度訪談。四層結構挖出你自己都沒發現的 edge。
+            我聽你的故事、你的客戶、你的做事方式。
+            這一步決定接下來 5 個月的方向。
+          </p>
+          <div class="flow-deliverables">
+            <span>1:1 Deep Interview</span>
+            <span>Archetype Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-number">2</div>
+        <div class="flow-content">
+          <h3>Brand Foundation</h3>
+          <span class="flow-duration">Week 1-2 · 3-5 天交付</span>
+          <p>
+            我把訪談內容轉成 Positioning Doc、Voice Guide、Content Pillars。
+            你看到的不是模板，是「我看到的你」。
+            這份文件你看了會想：「這就是我，但我從沒這樣講過自己。」
+          </p>
+          <div class="flow-deliverables">
+            <span>Positioning Doc</span>
+            <span>Voice Guide</span>
+            <span>Content Pillars</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-number">3</div>
+        <div class="flow-content">
+          <h3>AI Content Engine</h3>
+          <span class="flow-duration">Week 2-4 · 核心建置</span>
+          <p>
+            建立你專屬的 Claude Project + NotebookLM 知識庫。
+            7 個客製 skill 讓你生成 caption、carousel、reel script —
+            全部帶著你的聲音。
+            不是泛用 ChatGPT，是「你的 AI」。
+          </p>
+          <div class="flow-deliverables">
+            <span>Claude Project</span>
+            <span>NotebookLM</span>
+            <span>7 Custom Skills</span>
+            <span>Canva Templates</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-number">4</div>
+        <div class="flow-content">
+          <h3>Filming + First Month Content</h3>
+          <span class="flow-duration">Week 4-5 · 實戰</span>
+          <p>
+            我跟你一起拍 2 支影片，手把手教。
+            同時產出第一個月的 12 篇內容規劃 —
+            你有腳本、有 hook、有完整節奏。
+          </p>
+          <div class="flow-deliverables">
+            <span>2 Videos</span>
+            <span>12-Post Plan</span>
+            <span>Filming Day</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-number">5</div>
+        <div class="flow-content">
+          <h3>Lead Magnet Launch</h3>
+          <span class="flow-duration">Week 5-6 · 開始抓 leads</span>
+          <p>
+            設計 + 製作一個 Lead Magnet PDF（針對你的客群）。
+            Bio link 動線 + Google Form → Sheet 自動整理。
+            這是 leads 開始進來的起點。
+          </p>
+          <div class="flow-deliverables">
+            <span>Lead Magnet PDF</span>
+            <span>Capture Flow</span>
+            <span>Bio Link Setup</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-number">6</div>
+        <div class="flow-content">
+          <h3>Relate System</h3>
+          <span class="flow-duration">Month 3-4 · Leads 多了才上</span>
+          <p>
+            當你開始有 leads 進來，我們建立 CRM pipeline、
+            follow-up sequences、post-sale retention。
+            這是「不漏單」的保險。
+          </p>
+          <div class="flow-deliverables">
+            <span>CRM Pipeline</span>
+            <span>Follow-up Automation</span>
+            <span>Retention System</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-number">7</div>
+        <div class="flow-content">
+          <h3>Monthly Co-creation</h3>
+          <span class="flow-duration">Month 1-6 · 持續</span>
+          <p>
+            每個月 1 次 strategy call、書面數據 review、
+            skill updates、priority Q&A。
+            你不是買完系統就斷線，你是跟我 co-create 6 個月。
+          </p>
+          <div class="flow-deliverables">
+            <span>Monthly Strategy</span>
+            <span>Written Review</span>
+            <span>Skill Updates</span>
+            <span>WhatsApp Priority</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     DELIVERABLES
+     ============================================ -->
+<section class="deliverables">
+  <div class="container">
+    <span class="section-eyebrow">04 · 你會拿到什麼</span>
+    <h2 class="section-title">具體的東西，<br>不是抽象的 concept。</h2>
+    <p class="section-sub">
+      每一樣都可以摸到、看到、用到。
+      不是顧問 fee，是實實在在的交付物。
+    </p>
+
+    <div class="deliverables-grid">
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📄</div>
+        <div class="deliverable-content">
+          <h4>Positioning Doc</h4>
+          <p>一頁 A4，你的差異化分析</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🎤</div>
+        <div class="deliverable-content">
+          <h4>Voice Guide</h4>
+          <p>你講話的方式做成 rulebook</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📚</div>
+        <div class="deliverable-content">
+          <h4>Content Pillars</h4>
+          <p>2-3 條你的主題軸 + 範例</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🤖</div>
+        <div class="deliverable-content">
+          <h4>Claude AI Project</h4>
+          <p>你專屬的內容生成 AI，含 7 個 skill</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🧠</div>
+        <div class="deliverable-content">
+          <h4>NotebookLM 知識庫</h4>
+          <p>建案、政策、市場的第二大腦</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🎨</div>
+        <div class="deliverable-content">
+          <h4>Canva 品牌模板</h4>
+          <p>5-8 個可直接用的視覺模板</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🎬</div>
+        <div class="deliverable-content">
+          <h4>2 支影片作品</h4>
+          <p>我親自陪你拍 + 剪好交付</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📋</div>
+        <div class="deliverable-content">
+          <h4>12 篇內容規劃</h4>
+          <p>第一個月的完整 caption + hook</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🧲</div>
+        <div class="deliverable-content">
+          <h4>Lead Magnet PDF</h4>
+          <p>吸引你客群的專屬資源</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🔗</div>
+        <div class="deliverable-content">
+          <h4>Capture 動線</h4>
+          <p>Bio link → Form → Sheet 全自動</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">🤝</div>
+        <div class="deliverable-content">
+          <h4>CRM + Follow-up (M4+)</h4>
+          <p>Leads 管理 + 自動跟進提醒</p>
+        </div>
+      </div>
+      <div class="deliverable-card">
+        <div class="deliverable-icon">📖</div>
+        <div class="deliverable-content">
+          <h4>操作手冊</h4>
+          <p>一頁 A4，你隨時 reference</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CASE STUDY
+     ============================================ -->
+<section class="case" id="case">
+  <div class="container-narrow">
+    <span class="section-eyebrow">05 · 真實案例</span>
+    <h2 class="section-title">當一個 agent<br>變成一個 brand。</h2>
+    <p class="section-sub">
+      這是 James 的故事。他是我的第一個 pilot client。
+      (細節已 anonymize 以保護 privacy)
+    </p>
+
+    <div class="case-card">
+      <div class="case-inner">
+        <div class="case-badge">Pilot #1 · Property Agent · 6 年經驗</div>
+        <h3>「我從沒想過我的『基本功』<br>就是我的差異化。」</h3>
+
+        <div class="case-compare">
+          <div class="case-side">
+            <h4>Before</h4>
+            <ul>
+              <li>IG 2k followers, 都是朋友</li>
+              <li>發文靠靈感，一個月 3-4 篇</li>
+              <li>Proposal 從零開始 (2 hr)</li>
+              <li>Leads 散在 WhatsApp</li>
+              <li>年收入 RM 150k commission</li>
+              <li>無法描述自己的差異化</li>
+            </ul>
+          </div>
+
+          <div class="case-arrow">→</div>
+
+          <div class="case-side after">
+            <h4>After 6 Months</h4>
+            <ul>
+              <li>穩定每週 3 篇內容</li>
+              <li>Lead Magnet 下載 40+/月</li>
+              <li>Proposal 時間 2hr → 20min</li>
+              <li>CRM pipeline 清楚可見</li>
+              <li>1 個自動 leads 成交</li>
+              <li>一句話講出自己是誰</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="case-insight">
+          💡 <strong>Key Insight:</strong>
+          James 以為他的差異化是「服務好」—— generic。
+          深度訪談之後，我發現他每次看房前都會查 developer
+          過去 10 年所有 project。這是他的 edge。
+          我們把這個變成他的 Lead Magnet + 內容主線。
+          他的第一支影片：「為什麼我看房前先查 developer 10 年歷史」—
+          第一週就有 3 個 DM 問「你可以幫我看這個 project 嗎？」
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PRICING
+     ============================================ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <span class="section-eyebrow center">06 · 你的投資</span>
+    <h2 class="section-title center">Pilot 限定 · 前 5 位朋友</h2>
+    <p class="section-sub center">
+      2026 是 BOS 的 launch year。前 5 個朋友拿到的是 pilot 價
+      —— 同樣的系統，早鳥的條件。
+    </p>
+
+    <div class="pricing-card">
+      <div class="pricing-badge">🌱 Pilot Edition · 6-Month Co-creation</div>
+      <h3 class="pricing-title">BOS · 2026 Pilot</h3>
+      <p class="pricing-sub">
+        Base + Lead Magnet + Relate System (Month 4 加入) · 全套陪跑 6 個月
+      </p>
+
+      <div class="pricing-breakdown">
+        <div class="pricing-row">
+          <span class="pricing-label">Setup Fee (一次性)</span>
+          <span class="pricing-value">RM 500</span>
+        </div>
+        <div class="pricing-row">
+          <span class="pricing-label">Month 1-3 (Base + Lead Magnet)</span>
+          <span class="pricing-value">RM 650 × 3</span>
+        </div>
+        <div class="pricing-row">
+          <span class="pricing-label">Month 4-6 (+ Relate 免 setup)</span>
+          <span class="pricing-value">RM 800 × 3</span>
+        </div>
+        <div class="pricing-row total">
+          <span class="pricing-label">6 個月 Total</span>
+          <span class="pricing-value">RM 4,850</span>
+        </div>
+      </div>
+
+      <ul class="pricing-perks">
+        <li>Bowie 親自交付（前 5 個朋友限定）</li>
+        <li>Co-creator status — 你的 feedback 塑造產品</li>
+        <li>每月 1:1 strategy call + 書面分析</li>
+        <li>未來任何 add-on module 享 50% off setup</li>
+        <li>所有 Skill / Template 終身保留</li>
+        <li>WhatsApp priority (24hr 回覆)</li>
+      </ul>
+
+      <p class="pricing-note">
+        正常價 (2026 Q3 起)：Setup RM 2,500 + Monthly RM 650-1,100。<br>
+        Pilot 省超過 RM 3,000。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CTA
+     ============================================ -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>準備好讓你的品牌<br>會自己跑？</h2>
+      <p class="cta-sub">
+        不是銷售對話，是互相了解的 60 分鐘。
+        我會問你很多問題。你決定要不要開始。
+      </p>
+      <a href="#" class="cta-button">約一次 Discovery Call →</a>
+      <p class="cta-footnote">
+        這不是合約。這是一次深度對話。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+  <div class="container">
+    <p><strong>Bowie Saw</strong> · 18 年品牌人 × AI 系統建構者</p>
+    <p>BOS · Brand Operating System · 2026 Launch Edition · Kuala Lumpur</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal animation
+const reveals = document.querySelectorAll('.problem-card, .pillar, .flow-step, .deliverable-card, .case-card, .pricing-card');
+reveals.forEach(el => el.classList.add('reveal'));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
